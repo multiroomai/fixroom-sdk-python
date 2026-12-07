@@ -281,10 +281,18 @@ Logs Monitoring tab if it leaks; the old key stops at once.
 
 ## Install
 
-Not on PyPI. Every Fixroom serves the SDK it was built with at
-`<FIXROOM_PUBLIC_URL>/sdk/fixroom_sdk-<version>-py3-none-any.whl`, so an app
-installs it with one command (the project's Logs Monitoring tab → Setup
-guide shows them with the address filled in):
+From PyPI:
+
+```sh
+pip install fixroom-sdk
+uv add fixroom-sdk
+poetry add fixroom-sdk
+```
+
+Or from your own Fixroom host, which serves the SDK it was built with at
+`<FIXROOM_PUBLIC_URL>/sdk/fixroom_sdk-<version>-py3-none-any.whl` (the
+project's Logs Monitoring tab → Setup guide shows these with the address
+filled in):
 
 ```sh
 pip install https://fixroom.example.com/sdk/fixroom_sdk-0.1.1-py3-none-any.whl
@@ -304,10 +312,9 @@ same build.
 
 ### Releasing a version
 
-`npm run sdk:pack` (from the Fixroom checkout) builds the wheel into
-`api/internal/api/assets/sdk/`, and `fixroom-api` embeds it. Bump `version`
-in `pyproject.toml` and `src/fixroom/_version.py` together whenever the SDK
-changes: a version's wheel must never change once apps have installed it.
+Bump `version` in `pyproject.toml` and `src/fixroom/_version.py` together,
+then push a `v<version>` tag: the release workflow tests the package and
+publishes it to PyPI. A version never changes once released.
 
 ### Tests
 
@@ -333,5 +340,4 @@ curl -X POST https://fixroom.example.com/api/sdk/v1/logs \
   -d '{"resource":{"service.name":"worker"},"logs":[{"level":"error","message":"job failed","attributes":{"job":"sync"},"exception":{"type":"TimeoutError","message":"timeout","stacktrace":"…"}}]}'
 ```
 
-`proto/sdk.md` in the Fixroom repository is the contract every Fixroom SDK
-follows.
+[PROTOCOL.md](PROTOCOL.md) is the contract every Fixroom SDK follows.

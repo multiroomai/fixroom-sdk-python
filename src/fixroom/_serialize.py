@@ -51,7 +51,7 @@ def exception_summary(exc: BaseException) -> str:
 
 
 def normalize(value: Any, depth: int = 0, seen: Optional[Set[int]] = None) -> Any:
-    """``value`` as JSON-ready data, within the caps of proto/sdk.md. Never raises."""
+    """``value`` as JSON-ready data, within the caps of PROTOCOL.md. Never raises."""
     try:
         return _normalize(value, depth, seen if seen is not None else set())
     except Exception:
