@@ -139,7 +139,7 @@ network:
 
 | SDK | Served as | Install from the host |
 | --- | --- | --- |
-| JavaScript | `/sdk/fixroom-sdk-<v>.tgz` | `npm install <url>` (also pnpm, yarn, bun) |
+| JavaScript | `/sdk/fixroom-sdk-<v>.tgz` | `npm install --allow-remote=root @fixroom/sdk@<url>`, with `allow-remote=root` in the project's `.npmrc` for npm 12 (also pnpm, yarn, bun) |
 | Python | `/sdk/fixroom_sdk-<v>-py3-none-any.whl` | `pip install <url>` (also uv, poetry) |
 | PHP | a Composer repository at `/sdk/composer` | `composer config repositories.fixroom composer <host>/sdk/composer && composer require fixroom/sdk` |
 | Rust | a Cargo sparse registry at `/sdk/cargo/` | registry `fixroom` in `.cargo/config.toml`, then `cargo add fixroom --registry fixroom` |
